@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Обмен валют — актуальные курсы, покупка и продажа">
+    <title>ExchangePoint — обмен валют</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="#">
+                <span class="logo-mark" aria-hidden="true">₽</span>
+                <span>ExchangePoint</span>
+            </a>
+            <nav class="nav" aria-label="Основное меню">
+                <a href="#calculator">Калькулятор</a>
+                <a href="#rates">Курсы</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+            <p class="header-phone">+7 (495) 123-45-67</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <h1>Обмен валюты в Москве</h1>
+                    <p>
+                        Актуальные курсы покупки и продажи. Рассчитайте сумму в калькуляторе
+                        или посмотрите таблицу — обновляем данные по курсу Центробанка.
+                    </p>
+                    <div class="badges">
+                        <span class="badge">пн–сб 10:00–19:00</span>
+                        <span class="badge">USD · EUR · JPY · CNY</span>
+                        <span class="badge">наличный обмен</span>
+                    </div>
+                </div>
+
+                <article class="card" id="calculator" aria-labelledby="calc-title">
+                    <h2 class="card-title" id="calc-title">Калькулятор обмена</h2>
+
+                    <div class="form-row">
+                        <label for="calc-sell">Продаёте (отдаёте)</label>
+                        <select id="calc-sell" name="sell">
+                            <option value="RUB" selected>RUB — рубль</option>
+                            <option value="USD">USD — доллар США</option>
+                            <option value="EUR">EUR — евро</option>
+                            <option value="CNY">CNY — юань</option>
+                            <option value="JPY">JPY — иена</option>
+                            <option value="KZT">KZT — тенге</option>
+                            <option value="TRY">TRY — турецкая лира</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="calc-buy">Покупаете (получаете)</label>
+                        <select id="calc-buy" name="buy">
+                            <option value="RUB">RUB — рубль</option>
+                            <option value="USD" selected>USD — доллар США</option>
+                            <option value="EUR">EUR — евро</option>
+                            <option value="CNY">CNY — юань</option>
+                            <option value="JPY">JPY — иена</option>
+                            <option value="KZT">KZT — тенге</option>
+                            <option value="TRY">TRY — турецкая лира</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="calc-amount-in" id="calc-label-in">Вы отдаёте</label>
+                        <div class="input-with-currency">
+                            <input
+                                type="number"
+                                id="calc-amount-in"
+                                name="amountIn"
+                                min="0"
+                                step="0.01"
+                                placeholder="0"
+                                inputmode="decimal"
+                            >
+                            <span class="currency-tag" id="calc-currency-in">RUB</span>
+                        </div>
+                    </div>
+
+                    <div class="swap-row">
+                        <button type="button" class="btn-swap" id="calc-swap" title="Поменять направление" aria-label="Поменять направление">
+                            ⇅
+                        </button>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="calc-amount-out" id="calc-label-out">Вы получаете</label>
+                        <div class="input-with-currency">
+                            <input
+                                type="number"
+                                id="calc-amount-out"
+                                name="amountOut"
+                                min="0"
+                                step="0.01"
+                                placeholder="0"
+                                inputmode="decimal"
+                                readonly
+                            >
+                            <span class="currency-tag" id="calc-currency-out">USD</span>
+                        </div>
+                    </div>
+
+                    <p class="rate-hint" id="calc-rate-hint">Курс: —</p>
+
+                    <div class="result-box" aria-live="polite">
+                        <div class="result-label">К оплате / к выдаче</div>
+                        <div class="result-amount" id="calc-result">
+                            — <span class="currency" id="calc-result-currency">₽</span>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-primary" id="calc-submit">
+                        Рассчитать
+                    </button>
+
+                    <div class="status-bar" id="status-bar" role="status"></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="rates" aria-labelledby="rates-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="rates-title">Курсы валют</h2>
+                    <p class="updated-at">
+                        Обновлено: <time id="rates-updated" datetime="">—</time>
+                        <button type="button" class="calc-tab btn-refresh" data-action="refresh-rates">
+                            Обновить
+                        </button>
+                    </p>
+                </div>
+
+                <div class="rates-table-wrap">
+                    <table class="rates-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Валюта</th>
+                                <th scope="col">Мы покупаем</th>
+                                <th scope="col">Мы продаём</th>
+                                <th scope="col">Курс ЦБ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rates-tbody">
+                            <tr class="loading-row">
+                                <td colspan="4">
+                                    <span class="spinner" aria-hidden="true"></span>
+                                    Загрузка курсов…
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="section contacts-section" id="contacts" aria-labelledby="contacts-title">
+            <div class="container">
+                <div class="section-header contacts-header">
+                    <div>
+                        <h2 id="contacts-title">Пункт обмена</h2>
+                        <p class="contacts-lead">Приезжайте в кассу или уточняйте курс по телефону перед сделкой.</p>
+                    </div>
+                </div>
+                <div class="contacts-grid">
+                    <article class="contact-card">
+                        <p class="contact-card__label">Адрес</p>
+                        <h3 class="contact-card__title">Москва, Тверская</h3>
+                        <p class="contact-card__text">ул. Тверская, 12</p>
+                        <p class="contact-card__note">Павильон у входа в галерею, 1 этаж</p>
+                    </article>
+                    <article class="contact-card">
+                        <p class="contact-card__label">Режим работы</p>
+                        <h3 class="contact-card__title">10:00 – 19:00</h3>
+                        <p class="contact-card__text">Понедельник — суббота</p>
+                        <p class="contact-card__note">Воскресенье — выходной</p>
+                    </article>
+                    <article class="contact-card contact-card--accent">
+                        <p class="contact-card__label">Контакты</p>
+                        <h3 class="contact-card__title">
+                            <a class="contact-phone" href="tel:+74951234567">+7 (495) 123-45-67</a>
+                        </h3>
+                        <p class="contact-card__text">Звонок по тарифам оператора</p>
+                        <p class="contact-card__note">Паспорт обязателен при обмене от 40 000 ₽</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>ExchangePoint</strong> · обмен валюты</p>
+            <p>© 2025 · Курсы носят информационный характер до подтверждения в кассе</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
